@@ -1,0 +1,104 @@
+# AgencyScout Configuration
+
+# Browser settings
+browser:
+  headless: true
+  slow_mo: 50  # milliseconds
+  timeout: 30000  # milliseconds
+  user_agent_rotation: true
+
+# Rate limiting
+rate_limits:
+  default: 2.0  # seconds
+  clutch: 2.0
+  sortlist: 2.0
+  goodfirms: 2.0
+  upcity: 2.0
+  designrush: 2.0
+
+# Request settings
+requests:
+  timeout: 30  # seconds
+  max_retries: 3
+  retry_delay: 5  # seconds
+  verify_ssl: true
+  respect_robots_txt: true
+
+# Scraping settings
+scraping:
+  max_pages_per_domain: 15
+  concurrency: 5
+
+# Directory sources
+sources:
+  - name: clutch
+    base_url: https://clutch.co
+    enabled: true
+  - name: sortlist
+    base_url: https://www.sortlist.com
+    enabled: false
+  - name: goodfirms
+    base_url: https://www.goodfirms.co
+    enabled: false
+  - name: upcity
+    base_url: https://upcity.com
+    enabled: false
+  - name: designrush
+    base_url: https://www.designrush.com
+    enabled: false
+
+# CSS Selectors for different providers
+# Use the selector_finder.py tool to generate these.
+selectors:
+  clutch:
+    container: 'div.provider.provider-row'
+    fields:
+      company_name: 'h3.provider__title > a.provider__title-link'
+      website: '.provider__cta-container > a.website-link__item[href]'
+      tagline: '.provider__description > div.provider__project-highlight-text--summary > p.provider__description-text-more'
+      location: '.provider__highlights > div.provider__highlights-item.location'
+    pagination: '.sg-pagination-v2-page-actions.sg-pagination-v2-next[href]'
+  upcity:
+    container: '.profile-card'
+    fields:
+      company_name: '.profile-name'
+      website: '.website-button'
+      location: '.location-text'
+    pagination: '.next-page'
+  designrush:
+    container: '.agency-item'
+    fields:
+      company_name: '.agency-title'
+      website: '.visit-website-link'
+      location: '.agency-location'
+    pagination: 'a.next'
+
+# Filters
+filters:
+  countries:
+    - United States
+    - United Kingdom
+    - Canada
+    - Australia
+  categories:
+    - Marketing
+    - Digital Marketing
+    - SEO
+    - Web Development
+    - Mobile App Development
+    - Branding
+
+# Output settings
+output:
+  directory: output
+  logs_directory: logs
+  companies_csv: companies.csv
+  founders_csv: founders_enriched.csv
+
+# Founder detection settings
+founder_detection:
+  title_regex: '\b(Founder|Co[-\s]?Founder|CEO|Owner|Managing\sDirector|Principal|Partner|Director|President)\b'
+  confidence_thresholds:
+    json_ld_founder: 0.95
+    team_page_title_match: 0.85
+    about_page_title_match: 0.7

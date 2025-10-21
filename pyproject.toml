@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=42.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentscout"
+version = "0.1.0"
+description = "A toolkit for scraping agency listings and enriching with founder information"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "AgencyScout Team"}
+]
+dependencies = [
+    "playwright>=1.40.0",
+    "httpx>=0.25.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.2",
+    "lxml>=4.9.3",
+    "cssselect>=1.2.0",
+    "extruct>=0.16.0",
+    "trafilatura>=1.6.1",
+    "typer>=0.9.0",
+    "pyyaml>=6.0.1",
+    "structlog>=23.2.0",
+    "tldextract>=5.1.1",
+    "pydantic>=2.5.0",
+    "tqdm>=4.66.0",
+    "rich>=13.7.0",
+    "undetected-chromedriver>=3.5.0",
+    "selenium>=4.14.0",
+    "selenium-stealth>=1.0.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.9.1",
+    "isort>=5.12.0",
+    "mypy>=1.5.1",
+]
+
+[tool.setuptools]
+packages = ["agentscout"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[tool.pytest]
+testpaths = ["tests"]
